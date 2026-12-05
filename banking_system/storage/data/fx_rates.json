@@ -1,0 +1,10 @@
+{
+  "as_of": "2026-01-01",
+  "base": "USD",
+  "rates": {
+    "EUR": "0.92",
+    "GBP": "0.78",
+    "TRY": "34.50"
+  },
+  "source": "Bundled illustrative mock data; not live financial rates"
+}
