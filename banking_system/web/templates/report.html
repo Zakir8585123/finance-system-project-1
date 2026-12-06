@@ -1,0 +1,15 @@
+<div class="page-intro"><div><h2 class="page-title">Monthly summary</h2>
+  <p class="page-description">Review deposits and withdrawals, grouped by currency.</p></div></div>
+<section class="stats-grid" aria-label="Report overview">
+  <article class="stat-card"><div><div class="stat-label">Reporting period</div><div class="stat-value" style="font-size:19px">$period</div></div><div class="stat-icon">▤</div></article>
+  <article class="stat-card"><div><div class="stat-label">Transactions in period</div><div class="stat-value">$transaction_count</div></div><div class="stat-icon teal">↗</div></article>
+  <article class="stat-card"><div><div class="stat-label">Currency groups</div><div class="stat-value">$currency_count</div></div><div class="stat-icon amber">◉</div></article>
+</section>
+<section class="report-card"><div class="report-toolbar"><div><h2 class="panel-title">Activity by currency</h2>
+  <p class="panel-subtitle">Amounts are not combined across currencies.</p></div>
+  <form method="get" class="filter-form"><div class="field"><label for="report-year">Year</label><input id="report-year" name="year" type="number" min="1" max="9999" value="$year"></div>
+    <div class="field"><label for="report-month">Month</label><input id="report-month" name="month" type="number" min="1" max="12" value="$month"></div>
+    <button class="btn" type="submit">Apply</button></form></div>
+  <div class="table-scroll"><table class="data-table report-table"><thead><tr><th>Currency</th><th>Deposits</th><th>Withdrawals</th><th>Net movement</th><th>Transactions</th></tr></thead>
+    <tbody>$report_rows</tbody></table></div>
+</section>

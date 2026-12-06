@@ -1,0 +1,19 @@
+<div class="page-intro"><div><h2 class="page-title">Activity analytics</h2>
+  <p class="page-description">A compact view of account usage and configurable review signals.</p></div></div>
+<section class="stats-grid" aria-label="Analytics overview">
+  <article class="stat-card"><div><div class="stat-label">Accounts tracked</div><div class="stat-value">$account_count</div></div><div class="stat-icon">▣</div></article>
+  <article class="stat-card"><div><div class="stat-label">Total activity</div><div class="stat-value">$transaction_count</div></div><div class="stat-icon teal">↗</div></article>
+  <article class="stat-card"><div><div class="stat-label">Review alerts</div><div class="stat-value">$alert_count</div></div><div class="stat-icon amber">!</div></article>
+</section>
+<div class="content-grid">
+  <section class="panel"><header class="panel-head"><div><h2 class="panel-title">Top accounts by volume</h2>
+    <p class="panel-subtitle">Ranked by transaction count, not currency value.</p></div><span class="badge blue">Top 3</span></header>
+    <div class="table-scroll"><table class="data-table"><thead><tr><th>Rank</th><th>Account</th><th>Currency</th><th>Transactions</th></tr></thead>
+      <tbody>$ranking</tbody></table></div>
+  </section>
+  <section class="panel"><header class="panel-head"><div><h2 class="panel-title">Rule-based review alerts</h2>
+    <p class="panel-subtitle">Activity that crossed the configured demo thresholds.</p></div><span class="badge amber">Review only</span></header>
+    <div class="panel-body padded"><p class="panel-subtitle" style="line-height:1.7;margin:0 0 13px">Alerts are not findings of fraud. Legitimate activity may trigger them.</p>
+      <div class="alert-list">$alerts</div></div>
+  </section>
+</div>

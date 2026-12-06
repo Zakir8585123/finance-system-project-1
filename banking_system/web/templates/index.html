@@ -1,0 +1,77 @@
+<div class="page-intro"><div><h2 class="page-title">Account overview</h2>
+  <p class="page-description">A clear view of customers, accounts, and recent activity at $bank_name.</p></div>
+  <div class="intro-actions"><a class="btn btn-secondary" href="/report">View monthly report</a></div></div>
+
+<section class="stats-grid" aria-label="Bank overview statistics">
+  <article class="stat-card"><div><div class="stat-label">Customers</div><div class="stat-value">$customer_count</div></div><div class="stat-icon">♙</div></article>
+  <article class="stat-card"><div><div class="stat-label">Open accounts</div><div class="stat-value">$account_count</div></div><div class="stat-icon teal">▣</div></article>
+  <article class="stat-card"><div><div class="stat-label">Recorded transactions</div><div class="stat-value">$transaction_count</div></div><div class="stat-icon amber">↗</div></article>
+</section>
+
+<div class="dashboard-grid">
+  <div class="stack">
+    <section class="panel"><header class="panel-head"><div><h2 class="panel-title">Customer directory</h2>
+      <p class="panel-subtitle">Manage customer details and account ownership.</p></div><span class="badge blue">$customer_count customers</span></header>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>Customer</th><th>Email</th><th>Customer ID</th><th>Update details</th></tr></thead>
+      <tbody>$customer_rows</tbody></table></div>
+      <div class="panel-divider"></div><div class="panel-body padded"><h3 class="panel-title">Add a customer</h3>
+        <p class="panel-subtitle" style="margin-bottom:12px">Create a customer profile for this demo bank.</p>
+        <form method="post" action="/customers" class="form-grid">
+          <div class="field"><label for="customer-name">Full name</label><input id="customer-name" name="name" placeholder="e.g. Alex Morgan" required></div>
+          <div class="field"><label for="customer-email">Email address</label><input id="customer-email" name="email" type="email" placeholder="alex@example.com" required></div>
+          <div class="field full form-actions"><button class="btn" type="submit">＋ Create customer</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel"><header class="panel-head"><div><h2 class="panel-title">Account portfolio</h2>
+      <p class="panel-subtitle">Balances are shown in each account's currency.</p></div><span class="badge green">$account_count accounts</span></header>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>Account</th><th>Type</th><th>Currency</th><th>Available balance</th><th>Activity</th><th></th></tr></thead>
+      <tbody>$account_rows</tbody></table></div>
+      <div class="panel-divider"></div><div class="panel-body padded"><h3 class="panel-title">Open an account</h3>
+        <form method="post" action="/accounts" class="form-grid" style="margin-top:12px">
+          <div class="field full"><label for="owner-id">Account owner</label><select id="owner-id" name="owner_id" required><option value="">Choose a customer</option>$customer_options</select></div>
+          <div class="field"><label for="account-currency">Currency</label><select id="account-currency" name="currency">$currency_options</select></div>
+          <div class="field"><label for="account-type">Account type</label><select id="account-type" name="account_type"><option value="savings">Savings</option><option value="checking">Checking</option></select></div>
+          <div class="field"><label for="monthly-rate">Monthly interest rate</label><input id="monthly-rate" name="monthly_interest_rate" type="number" min="0" max="1" step="0.001" value="0.005"><span class="field-hint">Used for savings accounts.</span></div>
+          <div class="field"><label for="withdrawal-limit">Withdrawal limit</label><input id="withdrawal-limit" name="withdrawal_limit" type="number" min="0.01" step="0.01" value="1000"><span class="field-hint">Per withdrawal for checking accounts.</span></div>
+          <div class="field full form-actions"><button class="btn" type="submit">＋ Open account</button></div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <div class="stack">
+    <section class="panel"><header class="panel-head"><div><h2 class="panel-title">Record a transaction</h2>
+      <p class="panel-subtitle">Deposit or withdraw from a selected account.</p></div><span class="badge">Ledger entry</span></header>
+      <div class="panel-body padded"><form method="post" action="/transactions" class="form-grid">
+        <div class="field full"><label for="transaction-account">Account</label><select id="transaction-account" name="account_id" required><option value="">Choose an account</option>$account_options</select></div>
+        <div class="field"><label for="operation">Operation</label><select id="operation" name="operation"><option value="deposit">Deposit</option><option value="withdraw">Withdrawal</option></select></div>
+        <div class="field"><label for="amount">Amount</label><input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+        <div class="field full"><label for="description">Description <span class="field-hint">(optional)</span></label><input id="description" name="description" placeholder="e.g. Monthly deposit"></div>
+        <div class="field full form-actions"><button class="btn" type="submit">Record transaction</button></div>
+      </form></div>
+    </section>
+    <section class="panel"><header class="panel-head"><div><h2 class="panel-title">Transfer between accounts</h2>
+      <p class="panel-subtitle">Move money between accounts in the same currency.</p></div><span class="badge blue">Ledger transfer</span></header>
+      <div class="panel-body padded"><form method="post" action="/transfers" class="form-grid">
+        <div class="field full"><label for="transfer-source">From account</label><select id="transfer-source" name="source_account_id" required><option value="">Choose source account</option>$account_options</select></div>
+        <div class="field full"><label for="transfer-destination">To account</label><select id="transfer-destination" name="destination_account_id" required><option value="">Choose destination account</option>$account_options</select></div>
+        <div class="field"><label for="transfer-amount">Amount</label><input id="transfer-amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+        <div class="field"><label for="transfer-description">Note</label><input id="transfer-description" name="description" placeholder="Optional note"></div>
+        <div class="field full form-actions"><button class="btn" type="submit">Transfer funds</button></div>
+      </form><p class="panel-subtitle" style="margin-top:10px">Transfers between different currencies are not supported in this demo.</p></div>
+    </section>
+    <section class="panel"><header class="panel-head"><div><h2 class="panel-title">Quick links</h2>
+      <p class="panel-subtitle">Review totals and activity patterns.</p></div></header>
+      <div class="panel-body padded" style="display:grid;gap:9px">
+        <a class="btn btn-secondary" href="/report" style="justify-content:space-between">Monthly summary <span aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary" href="/analytics" style="justify-content:space-between">Account analytics <span aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary" href="/investments" style="justify-content:space-between">Investment simulator <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <section class="panel"><div class="panel-body padded"><div class="panel-title">About this workspace</div>
+      <p class="panel-subtitle" style="line-height:1.7;margin-top:7px">This is a local assignment demo. Reference figures and alert thresholds are illustrative and should not be used for real banking decisions.</p>
+    </div></section>
+  </div>
+</div>
