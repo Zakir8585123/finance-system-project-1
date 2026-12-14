@@ -97,6 +97,4 @@ Run the suite from the project root with:
 python -m unittest discover -s tests -v
 ```
 
-## 9. Stage 1 design changes
 
-The original design focused on the core entities and account abstraction. The implementation keeps those entities and adds separate services and adapters as later requirements were introduced. Bank data persistence uses PostgreSQL, with JSON retained for the dated FX reference data and optional legacy import. The web layer uses FastAPI, and the investment feature is an estimate-only calculation. These are implementation extensions; the core domain remains independent of HTTP request handling.
